@@ -1,0 +1,3 @@
+Reg1: {"src":"","des":"","via":"कुशाईगुडा, चक्रीपुरम, नागाराम के माध्यम से"}
+Board: {"chkReg1":true,"chkReg2":false,"chkEnglish":true}
+

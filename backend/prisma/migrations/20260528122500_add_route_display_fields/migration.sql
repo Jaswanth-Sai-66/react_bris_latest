@@ -1,0 +1,4 @@
+-- AlterTable
+ALTER TABLE "tbl_routedetails" 
+ADD COLUMN "IsActive" BOOLEAN NOT NULL DEFAULT true,
+ADD COLUMN "DisplayOrder" INTEGER NOT NULL DEFAULT 0;

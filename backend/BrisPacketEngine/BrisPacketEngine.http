@@ -1,0 +1,6 @@
+@BrisPacketEngine_HostAddress = http://localhost:5155
+
+GET {{BrisPacketEngine_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

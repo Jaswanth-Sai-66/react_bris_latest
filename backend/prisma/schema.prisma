@@ -1,0 +1,524 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model RouteDetail {
+  RouteName                String  @id
+  Reg1RouteName            String?
+  Reg2RouteName            String?
+  SrcName                  String?
+  DesName                  String?
+  ViaName                  String?
+  Reg1SrcName              String?
+  Reg1DesName              String?
+  Reg1ViaName              String?
+  Reg2SrcName              String?
+  Reg2DesName              String?
+  Reg2ViaName              String?
+  ChkReg1Lang              Boolean @default(true)
+  ChkReg2Lang              Boolean @default(true)
+  Lang1Name                String?
+  Lang2Name                String?
+  SrcDesCasing             String  @default("Normal")
+  ViaCasing                String  @default("Normal")
+  ChkEnglish               Boolean @default(true)
+  FileName                 String?
+  InternalSloganDetails    String?
+  InternalPreSloganDetails String?
+  Extra                    String?
+  chkRegRouteLang1         Boolean @default(false)
+  chkRegRouteLang2         Boolean @default(false)
+  chkEnglishLang           Boolean @default(true)
+  DataSave                 Boolean @default(false)
+  RouteNo                  String?
+
+  @@map("tbl_routedetails")
+}
+
+model BusStopLatLong {
+  StopId      String  @id
+  StopName    String
+  Latitude    String
+  LatitudeDir String?
+  Longitude   String
+  LogitudeDir String?
+
+  @@map("tbl_busstoplatlong")
+}
+
+model GpsDataInfo {
+  id                   Int     @id @default(autoincrement())
+  RouteName            String?
+  StopName             String?
+  NextStopDistance     BigInt?
+  CurrentStopDistance  BigInt?
+  ArrivingStopDistance BigInt?
+  StopIdNames          String?
+  StoptoStopDistance   BigInt? @default(0)
+
+  @@map("tbl_gpsdatainfo")
+}
+
+model FrontDisplayBoard {
+  id              Int      @id @default(autoincrement())
+  ChkRoute        Boolean?
+  ChkSrc          Boolean  @default(true)
+  ChkDes          Boolean  @default(true)
+  ChkVia          Boolean  @default(true)
+  ChkSrcScroll    Boolean  @default(true)
+  ChkDesScroll    Boolean  @default(true)
+  ChkViaScroll    Boolean  @default(true)
+  RoutePos        Int      @default(0)
+  RouteFont       Int      @default(1)
+  RouteSpeed      Int      @default(1)
+  SrcPos          Int      @default(1)
+  SrcFont         Int      @default(1)
+  SrcSpeed        Int      @default(1)
+  DesPos          Int      @default(0)
+  DesFont         Int      @default(0)
+  DesSpeed        Int      @default(0)
+  ViaPos          Int      @default(0)
+  ViaFont         Int      @default(0)
+  ViaSpeed        Int      @default(0)
+  RouteNo         String?
+  DefaultSettings Boolean  @default(false)
+  GroupId         String?
+  ChkReg1Route    Boolean  @default(true)
+  ChkReg1Src      Boolean  @default(false)
+  ChkReg1Des      Boolean  @default(false)
+  ChkReg1Via      Boolean  @default(false)
+  ChkReg1SrcScroll Boolean @default(false)
+  ChkReg1DesScroll Boolean @default(false)
+  ChkReg1ViaScroll Boolean @default(false)
+  Reg1RoutePos    Int      @default(0)
+  Reg1RouteFont   Int      @default(0)
+  Reg1RouteSpeed  Int      @default(0)
+  Reg1SrcPos      Int      @default(0)
+  Reg1SrcFont     Int      @default(0)
+  Reg1SrcSpeed    Int      @default(0)
+  Reg1DesPos      Int      @default(0)
+  Reg1DesFont     Int      @default(0)
+  Reg1DesSpeed    Int      @default(0)
+  Reg1ViaPos      Int      @default(0)
+  Reg1ViaFont     Int      @default(0)
+  Reg1ViaSpeed    Int      @default(0)
+  ChkReg2Route    Boolean  @default(false)
+  ChkReg2Src      Boolean  @default(false)
+  ChkReg2Des      Boolean  @default(false)
+  ChkReg2Via      Boolean  @default(false)
+  ChkReg2SrcScroll Boolean @default(false)
+  ChkReg2DesScroll Boolean @default(false)
+  ChkReg2ViaScroll Boolean @default(false)
+  Reg2RoutePos    Int      @default(0)
+  Reg2RouteFont   Int      @default(0)
+  Reg2RouteSpeed  Int      @default(0)
+  Reg2SrcPos      Int      @default(0)
+  Reg2SrcFont     Int      @default(0)
+  Reg2SrcSpeed    Int      @default(0)
+  Reg2DesPos      Int      @default(0)
+  Reg2DesFont     Int      @default(0)
+  Reg2DesSpeed    Int      @default(0)
+  Reg2ViaPos      Int      @default(0)
+  Reg2ViaFont     Int      @default(0)
+  Reg2ViaSpeed    Int      @default(0)
+  BoardType       Int      @default(0)
+  DataSave        Boolean  @default(false)
+  chkEnglish      Boolean  @default(true)
+  chkReg1         Boolean  @default(true)
+  chkReg2         Boolean  @default(false)
+
+  @@map("tbl_frontdisplayboarddetails")
+}
+
+model RearDisplayBoard {
+  id              Int      @id @default(autoincrement())
+  ChkRoute        Boolean?
+  ChkSrc          Boolean  @default(true)
+  ChkDes          Boolean  @default(true)
+  ChkVia          Boolean  @default(true)
+  ChkSrcScroll    Boolean  @default(false)
+  ChkDesScroll    Boolean  @default(true)
+  ChkViaScroll    Boolean  @default(true)
+  RoutePos        Int      @default(0)
+  RouteFont       Int      @default(1)
+  RouteSpeed      Int      @default(1)
+  SrcPos          Int      @default(1)
+  SrcFont         Int      @default(1)
+  SrcSpeed        Int      @default(1)
+  DesPos          Int      @default(0)
+  DesFont         Int      @default(0)
+  DesSpeed        Int      @default(0)
+  ViaPos          Int      @default(0)
+  ViaFont         Int      @default(0)
+  ViaSpeed        Int      @default(0)
+  RouteNo         String?
+  DefaultSettings Boolean  @default(false)
+  GroupId         String?
+  ChkReg1Route    Boolean  @default(true)
+  ChkReg1Src      Boolean  @default(false)
+  ChkReg1Des      Boolean  @default(false)
+  ChkReg1Via      Boolean  @default(false)
+  ChkReg1SrcScroll Boolean @default(false)
+  ChkReg1DesScroll Boolean @default(false)
+  ChkReg1ViaScroll Boolean @default(false)
+  Reg1RoutePos    Int      @default(0)
+  Reg1RouteFont   Int      @default(0)
+  Reg1RouteSpeed  Int      @default(0)
+  Reg1SrcPos      Int      @default(0)
+  Reg1SrcFont     Int      @default(0)
+  Reg1SrcSpeed    Int      @default(0)
+  Reg1DesPos      Int      @default(0)
+  Reg1DesFont     Int      @default(0)
+  Reg1DesSpeed    Int      @default(0)
+  Reg1ViaPos      Int      @default(0)
+  Reg1ViaFont     Int      @default(0)
+  Reg1ViaSpeed    Int      @default(0)
+  ChkReg2Route    Boolean  @default(false)
+  ChkReg2Src      Boolean  @default(false)
+  ChkReg2Des      Boolean  @default(false)
+  ChkReg2Via      Boolean  @default(false)
+  ChkReg2SrcScroll Boolean @default(false)
+  ChkReg2DesScroll Boolean @default(false)
+  ChkReg2ViaScroll Boolean @default(false)
+  Reg2RoutePos    Int      @default(0)
+  Reg2RouteFont   Int      @default(0)
+  Reg2RouteSpeed  Int      @default(0)
+  Reg2SrcPos      Int      @default(0)
+  Reg2SrcFont     Int      @default(0)
+  Reg2SrcSpeed    Int      @default(0)
+  Reg2DesPos      Int      @default(0)
+  Reg2DesFont     Int      @default(0)
+  Reg2DesSpeed    Int      @default(0)
+  Reg2ViaPos      Int      @default(0)
+  Reg2ViaFont     Int      @default(0)
+  Reg2ViaSpeed    Int      @default(0)
+  BoardType       Int      @default(0)
+  DataSave        Boolean  @default(false)
+  chkEnglish      Boolean  @default(true)
+  chkReg1         Boolean  @default(true)
+  chkReg2         Boolean  @default(false)
+
+  @@map("tbl_reardisplayboarddetails")
+}
+
+model SideDisplayBoard {
+  id              Int      @id @default(autoincrement())
+  ChkRoute        Boolean?
+  ChkSrc          Boolean  @default(true)
+  ChkDes          Boolean  @default(true)
+  ChkVia          Boolean  @default(true)
+  ChkSrcScroll    Boolean  @default(false)
+  ChkDesScroll    Boolean  @default(true)
+  ChkViaScroll    Boolean  @default(true)
+  RoutePos        Int      @default(0)
+  RouteFont       Int      @default(1)
+  RouteSpeed      Int      @default(1)
+  SrcPos          Int      @default(1)
+  SrcFont         Int      @default(1)
+  SrcSpeed        Int      @default(1)
+  DesPos          Int      @default(0)
+  DesFont         Int      @default(0)
+  DesSpeed        Int      @default(0)
+  ViaPos          Int      @default(0)
+  ViaFont         Int      @default(0)
+  ViaSpeed        Int      @default(0)
+  RouteNo         String?
+  DefaultSettings Boolean  @default(false)
+  GroupId         String?
+  ChkReg1Route    Boolean  @default(true)
+  ChkReg1Src      Boolean  @default(false)
+  ChkReg1Des      Boolean  @default(false)
+  ChkReg1Via      Boolean  @default(false)
+  ChkReg1SrcScroll Boolean @default(false)
+  ChkReg1DesScroll Boolean @default(false)
+  ChkReg1ViaScroll Boolean @default(false)
+  Reg1RoutePos    Int      @default(0)
+  Reg1RouteFont   Int      @default(0)
+  Reg1RouteSpeed  Int      @default(0)
+  Reg1SrcPos      Int      @default(0)
+  Reg1SrcFont     Int      @default(0)
+  Reg1SrcSpeed    Int      @default(0)
+  Reg1DesPos      Int      @default(0)
+  Reg1DesFont     Int      @default(0)
+  Reg1DesSpeed    Int      @default(0)
+  Reg1ViaPos      Int      @default(0)
+  Reg1ViaFont     Int      @default(0)
+  Reg1ViaSpeed    Int      @default(0)
+  ChkReg2Route    Boolean  @default(false)
+  ChkReg2Src      Boolean  @default(false)
+  ChkReg2Des      Boolean  @default(false)
+  ChkReg2Via      Boolean  @default(false)
+  ChkReg2SrcScroll Boolean @default(false)
+  ChkReg2DesScroll Boolean @default(false)
+  ChkReg2ViaScroll Boolean @default(false)
+  Reg2RoutePos    Int      @default(0)
+  Reg2RouteFont   Int      @default(0)
+  Reg2RouteSpeed  Int      @default(0)
+  Reg2SrcPos      Int      @default(0)
+  Reg2SrcFont     Int      @default(0)
+  Reg2SrcSpeed    Int      @default(0)
+  Reg2DesPos      Int      @default(0)
+  Reg2DesFont     Int      @default(0)
+  Reg2DesSpeed    Int      @default(0)
+  Reg2ViaPos      Int      @default(0)
+  Reg2ViaFont     Int      @default(0)
+  Reg2ViaSpeed    Int      @default(0)
+  BoardType       Int      @default(0)
+  DataSave        Boolean  @default(false)
+  chkEnglish      Boolean  @default(true)
+  chkReg1         Boolean  @default(true)
+  chkReg2         Boolean  @default(false)
+
+  @@map("tbl_sidedisplayboarddetails")
+}
+
+model InternalDisplayBoard {
+  id              Int      @id @default(autoincrement())
+  ChkLang1        Boolean  @default(true)
+  ChkLang2        Boolean  @default(true)
+  ChkLang3        Boolean?
+  ChkLine1        Boolean  @default(true)
+  ChkLine2        Boolean  @default(true)
+  Line1Pos        Int      @default(0)
+  Line1Font       Int      @default(0)
+  Line1Speed      Int      @default(0)
+  Line2Pos        Int      @default(0)
+  Line2Font       Int      @default(0)
+  Line2Speed      Int      @default(0)
+  Reg1Pos         Int      @default(0)
+  Reg1Font        Int      @default(0)
+  Reg1Speed       Int      @default(0)
+  Reg2Pos         Int      @default(0)
+  Reg2Font        Int      @default(0)
+  Reg2Speed       Int      @default(0)
+  DefaultSettings Boolean  @default(false)
+  GroupId         String?
+  StopName        String?
+
+  @@map("tbl_internaldisplayboarddetails")
+}
+
+model GroupDetail {
+  GroupName             String  @id
+  RouteNames            String?
+  VersionNo             String?
+  SideSloganIds         String?
+  RearSloganIds         String?
+  FrontSloganIds        String?
+  InternalSloganIds     String?
+  PreInternalSloganIds  String?
+
+  @@map("tbl_groupdetails")
+}
+
+model LanguageDetail {
+  id                   Int     @id @default(autoincrement())
+  chkLang1             Int?
+  lang1Name            String?
+  chkLang2             Int?
+  lang2Name            String?
+  lang1FullBoldFont    String?
+  lang1FullBoldSize    Int?
+  lang1FullBoldHeight  Int?
+  lang1FullRegFont     String?
+  lang1FullRegSize     Int?
+  lang1FullRegHeight   Int?
+  lang1HalfBoldFont    String?
+  lang1HalfBoldSize    Int?
+  lang1HalfBoldHeight  Int?
+  lang1HalfRegFont     String?
+  lang1HalfRegSize     Int?
+  lang1HalfRegHeight   Int?
+  lang2FullBoldFont    String?
+  lang2FullBoldSize    Int?
+  lang2FullBoldHeight  Int?
+  lang2FullRegFont     String?
+  lang2FullRegSize     Int?
+  lang2FullRegHeight   Int?
+  lang2HalfBoldFont    String?
+  lang2HalfBoldSize    Int?
+  lang2HalfBoldHeight  Int?
+  lang2HalfRegFont     String?
+  lang2HalfRegSize     Int?
+  lang2HalfRegHeight   Int?
+
+  @@map("tbl_languagedetails")
+}
+
+model DefCurNxtArrStop {
+  EngCurStop  String  @id
+  Reg1CurStop String?
+  Reg2CurStop String?
+  EngNxtStop  String?
+  Reg1NxtStop String?
+  Reg2NxtStop String?
+  EngArrStop  String?
+  Reg1ArrStop String?
+  Reg2ArrStop String?
+
+  @@map("tbl_defcurnxtarrstops")
+}
+
+model DefStopLabel {
+  LanguageCode String
+  LabelType    String // "CurStop", "NxtStop", "ArrStop"
+  EnglishLabel String?
+  Regional1Label String?
+  Regional2Label String?
+
+  @@id([LanguageCode, LabelType])
+  @@map("tbl_defstoplabels")
+}
+
+model TrafficPoint {
+  TrafficPointId Int     @id @default(autoincrement())
+  RouteName      String?
+  Latitude       String?
+  Longitude      String?
+  SignalType     String?
+
+  @@map("tbl_trafficpoints")
+}
+
+model User {
+  id        Int      @id @default(autoincrement())
+  username  String   @unique
+  email     String   @unique
+  password  String
+  role      String   @default("user")
+  createdAt DateTime @default(now())
+  updatedAt DateTime
+  isActive  Boolean  @default(true)
+}
+
+model VoiceFile {
+  Id              Int       @id @default(autoincrement())
+  StationName     String
+  VoiceFileName   String
+  IsMapped        Boolean   @default(true)
+  CreatedAt       DateTime  @default(now())
+  UpdatedAt       DateTime  @updatedAt
+  RouteName       String?
+  Language        String?
+  FileSize        Int?
+  FileType        String?
+  VoiceType       String?
+  VoiceSourceType String?
+  IsActive        Boolean   @default(true)
+
+  @@unique([StationName, VoiceFileName])
+  @@map("tbl_voicefiles")
+}
+
+model BusServiceType {
+  ServiceTypeId Int    @id @default(autoincrement())
+  ServiceType   String @unique
+  IsMapped      Boolean @default(true)
+
+  @@map("tbl_busservicetypes")
+}
+
+model BrdAddress {
+  Id            Int       @id @default(autoincrement())
+  GroupId       String
+  BusType       Int       @default(0)
+  FdAddr        String    @default("2")
+  SdAddr        String    @default("3")
+  RdAddr        String    @default("4")
+  IdAddr        String    @default("5")
+  SdArtAddr     String?
+  IdArtAddr     String?
+  CreatedAt     DateTime  @default(now())
+  UpdatedAt     DateTime  @updatedAt
+
+  @@unique([GroupId])
+  @@map("tbl_brdaddress")
+}
+
+model SloganInternalDetail {
+  SloganIDName       String   @id
+  chkEnglish         Boolean  @default(true)
+  ChkReg1            Boolean  @default(true)
+  ChkReg2            Boolean  @default(true)
+  ChkLine1           Boolean  @default(true)
+  ChkImageLine1      Boolean  @default(false)
+  Line1Data          String?
+  Line1Imagepath     String?
+  Line1Pos           Int      @default(0)
+  Line1Font          Int      @default(0)
+  Line1Speed         Int      @default(3)
+  chkLine2           Boolean  @default(true)
+  ChkImageLine2      Boolean  @default(false)
+  Line2data          String?
+  Line2ImagePath     String?
+  Line2Pos           Int      @default(0)
+  Line2Font          Int      @default(0)
+  Line2Speed         Int      @default(3)
+  ChkImageReg1       Boolean  @default(false)
+  Reg1data           String?
+  Reg1ImagePath      String?
+  Reg1Pos            Int      @default(0)
+  Reg1Font           Int      @default(0)
+  Reg1Speed          Int      @default(3)
+  ChkImageReg2       Boolean  @default(false)
+  Reg2Data           String?
+  Reg2ImagePath      String?
+  Reg2Pos            Int      @default(0)
+  Reg2Font           Int      @default(0)
+  Reg2Speed          Int      @default(3)
+  EngImageSide       Int      @default(0)
+  Reg1ImageSide      Int      @default(0)
+  Reg2ImageSide      Int?
+  SloganSave         Boolean  @default(false)
+  MsgNo              Int      @default(1)
+  DisplayBoardType   Int      @default(1)
+  AudioFile          String?
+  Extra              String?
+
+  @@map("tbl_sloganinternaldetails")
+}
+
+model StopDetail {
+  StopName               String  @id
+  Reg1StopName           String?
+  Reg2StopName           String?
+  CurrentStopEngLine1    String?
+  CurrentStopEngLine2    String?
+  CurrentStopReg1        String?
+  CurrentStopReg2        String?
+  NextStopEngLine1       String?
+  NextStopEngLine2       String?
+  NextStopReg1           String?
+  NextStopReg2           String?
+  AppStopEngLine1        String?
+  AppStopEngLine2        String?
+  AppStopReg1            String?
+  AppStopReg2            String?
+  CurrentStopAudioFile   String?
+  NextStopAudioFile      String?
+  AppStopAudioFile       String?
+  CurrentStopReg1AudioFile String?
+  NextStopReg1AudioFile  String?
+  AppStopReg1AudioFile   String?
+  CurrentStopReg2AudioFile String?
+  NextStopReg2AudioFile  String?
+  AppStopReg2AudioFile   String?
+  NoStopIds              Int?
+  LatLongId              String?
+  Latitude               String?
+  Longitude              String?
+  chkCurEngLine1         Boolean  @default(true)
+  chkCurEngLine2         Boolean  @default(true)
+  chkNextEngLine1        Boolean  @default(true)
+  chkNextEngLine2        Boolean  @default(true)
+  chkArrEngLine1         Boolean  @default(true)
+  chkArrEngLine2         Boolean  @default(true)
+  StopFileName           String?
+
+  @@map("tbl_stopdetails")
+}

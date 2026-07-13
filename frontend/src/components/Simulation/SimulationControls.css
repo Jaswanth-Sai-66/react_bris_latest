@@ -1,0 +1,195 @@
+.simulation-controls-card {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  width: 100%;
+}
+
+.simulation-controls-card .ant-card-head-title {
+  color: #ffffff;
+}
+
+.simulation-controls-card .ant-card-head {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.simulation-controls-card .ant-select {
+  background: rgba(255, 255, 255, 0.05);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.simulation-controls-card .ant-select-selector {
+  background: rgba(255, 255, 255, 0.05) !important;
+  color: #ffffff !important;
+  border: none !important;
+}
+
+.simulation-controls-card .ant-select-arrow {
+  color: #ffffff;
+}
+
+.simulation-controls-card .ant-select-selection-item {
+  color: #ffffff;
+}
+
+.simulation-controls-card .ant-select-dropdown {
+  background: #1f1f1f;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.simulation-controls-card .ant-select-item {
+  color: #ffffff;
+}
+
+.simulation-controls-card .ant-select-item-option-active {
+  background: rgba(255, 255, 255, 0.1) !important;
+}
+
+.simulation-controls-card .ant-select-item-option-selected {
+  background: rgba(24, 144, 255, 0.2) !important;
+}
+
+.simulation-controls-card .ant-slider-rail {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.simulation-controls-card .ant-slider-track {
+  background: #1890ff;
+}
+
+.simulation-controls-card .ant-slider-handle {
+  border: solid 2px #1890ff;
+  background: #ffffff;
+}
+
+.simulation-controls-card .ant-slider-mark-text {
+  color: #ffffff;
+}
+
+.simulation-controls-card .ant-btn-primary {
+  color: #ffffff;
+  background: #1890ff;
+  border: 1px solid #1890ff;
+}
+
+.simulation-controls-card .ant-btn-danger {
+  color: #ffffff;
+  background: #ff4d4f;
+  border: 1px solid #ff4d4f;
+}
+
+.simulation-controls-card .ant-btn-default {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.simulation-controls-card .ant-btn-default:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.simulation-controls-card .ant-btn:disabled {
+  color: rgba(255, 255, 255, 0.35) !important;
+  background: rgba(255, 255, 255, 0.05) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+/* Session info box */
+.session-info-box {
+  padding: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.white-placeholder-select .ant-select-selection-placeholder {
+  color: #ffffff !important;
+}
+
+
+/* Speed control */
+.simulation-speed-toggle-group {
+  display: flex;
+  gap: 8px;
+}
+
+.simulation-speed-toggle {
+  flex: 1;
+  color: rgba(255, 255, 255, 0.65);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  font-weight: 500;
+  transition: all 0.2s;
+}
+
+.simulation-speed-toggle:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.25);
+}
+
+.simulation-speed-toggle:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.simulation-speed-toggle--active {
+  background: rgba(82, 196, 26, 0.2);
+  border-color: #52c41a;
+  color: #52c41a;
+}
+
+.simulation-speed-toggle--active:hover {
+  background: rgba(82, 196, 26, 0.25);
+  color: #52c41a;
+}
+
+.simulation-speed-toggle--fast.simulation-speed-toggle--active {
+  background: rgba(255, 77, 79, 0.2);
+  border-color: #ff4d4f;
+  color: #ff4d4f;
+}
+
+.simulation-speed-toggle--fast.simulation-speed-toggle--active:hover {
+  background: rgba(255, 77, 79, 0.25);
+  color: #ff4d4f;
+}
+
+/* Responsive */
+
+/* Tablet */
+@media (max-width: 992px) {
+  .simulation-controls-card .ant-card-head-title {
+    font-size: 16px;
+  }
+
+  .simulation-controls-card .ant-btn {
+    padding: 8px 12px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 576px) {
+  .simulation-controls-card .ant-card-head-title {
+    font-size: 14px;
+  }
+
+  .simulation-controls-card .ant-select {
+    font-size: 12px;
+  }
+
+  .simulation-controls-card .ant-btn {
+    padding: 6px 8px;
+    font-size: 12px;
+  }
+
+  .simulation-controls-card .ant-btn-icon {
+    font-size: 12px;
+  }
+
+  .session-info-box {
+    padding: 8px;
+  }
+}

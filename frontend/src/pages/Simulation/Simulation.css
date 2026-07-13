@@ -1,0 +1,118 @@
+.simulation-page {
+  padding: 24px;
+  min-height: 100vh;
+}
+
+/* Page header */
+.simulation-header Title {
+  font-size: 28px !important;
+}
+
+/* Card styles for dark theme */
+.simulation-page .ant-card {
+  color-scheme: dark;
+}
+
+.simulation-page .ant-card .ant-card-head-title {
+  color: #ffffff;
+}
+
+.simulation-page .ant-card .ant-card-head {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Controls column */
+.simulation-controls-col .ant-card {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Route info card */
+.simulation-controls-col .ant-card:nth-child(2) {
+  margin-top: 16px;
+}
+
+/* Display card */
+.simulation-display-card {
+  min-height: 520px;
+}
+
+/* Info bar */
+.simulation-display-col .ant-card:last-child {
+  margin-top: 16px;
+}
+
+/* Responsive breakpoints */
+
+/* Tablet */
+@media (max-width: 992px) {
+  .simulation-page {
+    padding: 16px;
+  }
+
+  .simulation-header Title {
+    font-size: 24px !important;
+  }
+
+  .simulation-header {
+    margin-bottom: 16px !important;
+  }
+
+  .simulation-display-card {
+    min-height: 400px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 576px) {
+  .simulation-page {
+    padding: 12px;
+  }
+
+  .simulation-header Title {
+    font-size: 20px !important;
+  }
+
+  .simulation-header {
+    margin-bottom: 12px !important;
+  }
+
+  .simulation-header Text {
+    font-size: 12px !important;
+  }
+
+  .simulation-display-card {
+    min-height: 320px;
+  }
+
+  .simulation-display-col .ant-card:last-child {
+    margin-top: 12px;
+  }
+}
+
+/* Small adjustments for very large screens */
+@media (min-width: 1600px) {
+  .simulation-page {
+    padding: 32px;
+    max-width: 1600px;
+    margin: 0 auto;
+  }
+}
+
+/* Scrollbar styling for dark theme */
+.simulation-page ::-webkit-scrollbar {
+  width: 8px;
+}
+
+.simulation-page ::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.simulation-page ::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 4px;
+}
+
+.simulation-page ::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
